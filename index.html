@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Bricks and Tiles — Nilambur, Kerala · Since 1976</title>
+<meta name="description" content="Best Bricks and Tiles: legacy clay tile manufacturer in Nilambur, North Kerala, since 1976. Makers of Double Groove Roofing Tiles and Ridge Tiles.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2A160D;
+    --rust-dark:#5C2116;
+    --rust-dark-2:#7A3223;
+    --rust:#8A3A26;
+    --clay:#C1502E;
+    --gold:#A66B1D;
+    --gold-light:#C89347;
+    --sand:#D6B1A4;
+    --cream:#E8D1C9;
+    --line:rgba(42,22,13,0.12);
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Playfair Display',serif; font-weight:700; line-height:1.08; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-size:12.5px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:28px; height:1.5px; background:var(--gold);}
+
+  /* groove motif — echoes the double-groove tile ridges */
+  .groove{
+    display:flex; gap:6px; width:34px; height:100%;
+  }
+  .groove span{flex:1; border-radius:2px;}
+  .groove-divider{
+    display:flex; justify-content:center; gap:9px; padding:56px 0;
+  }
+  .groove-divider span{width:3px; height:34px; border-radius:2px; background:var(--gold);}
+  .groove-divider span:nth-child(2){height:46px; background:var(--clay);}
+  .groove-divider span:nth-child(3){height:34px; background:var(--gold);}
+  .groove-divider.on-dark span{background:var(--gold-light);}
+  .groove-divider.on-dark span:nth-child(2){background:var(--sand);}
+
+  /* blueprint grid texture for dark sections */
+  .blueprint{
+    background-color:var(--rust-dark);
+    background-image:
+      linear-gradient(rgba(230,200,150,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,200,150,0.055) 1px, transparent 1px);
+    background-size:38px 38px;
+    position:relative;
+  }
+  .blueprint::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%, rgba(122,50,35,0.4), transparent 60%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:20px 0;
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between;}
+  header.scrolled{
+    background:rgba(232,209,201,0.94);
+    backdrop-filter:blur(8px);
+    padding:12px 0;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{width:42px; height:42px; border-radius:50%;}
+  .brand-name{font-family:'Playfair Display',serif; font-weight:700; font-size:18px; color:var(--cream); transition:color .35s ease;}
+  header.scrolled .brand-name{color:var(--ink);}
+  nav ul{list-style:none; display:flex; gap:38px;}
+  nav a{
+    font-family:'General Sans',sans-serif;
+    font-size:13.5px; font-weight:600; letter-spacing:0.04em; color:var(--cream); opacity:0.92;
+    transition:color .35s ease, opacity .2s ease; position:relative;
+  }
+  header.scrolled nav a{color:var(--ink);}
+  nav a:hover{opacity:1;}
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:-6px; width:0; height:2px;
+    background:var(--gold); transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{display:block; width:24px; height:2px; background:var(--cream); margin:5px 0; transition:.3s;}
+  header.scrolled .nav-toggle span{background:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:120px; padding-bottom:80px;
+    color:var(--cream);
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2; width:100%;}
+  .hero-badge{
+    width:88px; height:88px; margin-bottom:36px;
+    animation:fadeUp .9s ease both;
+  }
+  .hero h1{
+    font-size:clamp(44px, 7.5vw, 92px);
+    color:var(--cream);
+    animation:fadeUp .9s ease .1s both;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--gold-light);
+    display:block;
+  }
+  .hero-rule{
+    width:120px; height:2px; background:var(--gold); margin:30px 0 26px;
+    animation:growLine 1s ease .5s both;
+    transform-origin:left;
+  }
+  @keyframes growLine{from{transform:scaleX(0);} to{transform:scaleX(1);}}
+  .hero-sub{
+    font-size:19px; max-width:520px; color:var(--sand); font-weight:400;
+    animation:fadeUp .9s ease .25s both;
+  }
+  .hero-cta{
+    display:flex; gap:18px; margin-top:44px; flex-wrap:wrap;
+    animation:fadeUp .9s ease .4s both;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'General Sans',sans-serif;
+    padding:15px 30px; font-size:14px; font-weight:700; letter-spacing:0.04em;
+    border-radius:2px; transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    border:1.5px solid transparent; cursor:pointer;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink);}
+  .btn-primary:hover{background:var(--gold-light); transform:translateY(-2px);}
+  .btn-ghost{border-color:rgba(232,209,201,0.5); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--cream); background:rgba(232,209,201,0.08); transform:translateY(-2px);}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
+
+  .scroll-cue{
+    position:absolute; bottom:0; left:32px; display:flex; align-items:center; gap:10px;
+    font-size:13px; color:var(--sand); opacity:0.8;
+  }
+  .scroll-cue .arrow{animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* ---------- SECTIONS shared ---------- */
+  section{padding:120px 0;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head h2{font-size:clamp(30px,4vw,46px);}
+  .section-head p.lede{margin-top:18px; font-size:17px; color:#5a3a2c;}
+
+  /* ---------- LEGACY / ABOUT ---------- */
+  .legacy{background:var(--cream);}
+  .legacy-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:80px; align-items:start;}
+  .legacy-text p{margin-bottom:20px; color:#4a3122; font-size:16.5px;}
+  .legacy-text p:last-child{margin-bottom:0;}
+  .legacy-text strong{color:var(--rust);}
+
+  .timeline{border-left:2px solid var(--line); padding-left:30px; display:flex; flex-direction:column; gap:40px;}
+  .timeline-item{position:relative;}
+  .timeline-item::before{
+    content:""; position:absolute; left:-37px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--cream); border:2.5px solid var(--gold);
+  }
+  .timeline-item .t-year{font-family:'Playfair Display',serif; font-weight:700; font-size:20px; color:var(--rust); margin-bottom:6px;}
+  .timeline-item .t-desc{font-size:14.5px; color:#5a3a2c;}
+
+  /* ---------- PRODUCTS ---------- */
+  .products{background:var(--sand);}
+  .product-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px;}
+  .product-card{
+    background:var(--cream); border-radius:4px; overflow:hidden;
+    box-shadow:0 1px 3px rgba(42,22,13,0.06);
+    transition:transform .35s ease, box-shadow .35s ease;
+    display:flex; flex-direction:row;
+  }
+  .product-card:hover{transform:translateY(-6px); box-shadow:0 20px 40px rgba(42,22,13,0.14);}
+  .product-media{flex:0 0 50%; aspect-ratio:3/4; overflow:hidden; position:relative;}
+  .product-media img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .product-card:hover .product-media img{transform:scale(1.04);}
+  .product-body{flex:1; min-width:0; padding:28px 26px 30px; display:flex; flex-direction:column; justify-content:center;}
+  .product-body .p-eyebrow{font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:10px;}
+  .product-body h3{font-size:22px; margin-bottom:12px;}
+  .product-body p{font-size:14.5px; color:#5a3a2c; margin-bottom:18px;}
+  .p-features{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .p-features li{font-size:13px; color:var(--ink); display:flex; align-items:center; gap:10px; font-weight:500;}
+  .p-features li::before{content:""; width:6px; height:6px; background:var(--clay); border-radius:1px; flex-shrink:0;}
+
+  /* ---------- CRAFT STRIP ---------- */
+  .craft{background:var(--cream);}
+
+  /* ---------- GALLERY SLIDESHOW ---------- */
+  .gallery{background:var(--ink); padding:0;}
+  .gallery-shell{
+    position:relative; width:100%; aspect-ratio:16/8; overflow:hidden;
+    background:var(--rust-dark);
+  }
+  .gallery-slide{
+    position:absolute; inset:0; opacity:0;
+    transition:opacity 1.2s ease;
+    pointer-events:none;
+  }
+  .gallery-slide.active{opacity:1; pointer-events:auto; z-index:2;}
+  .gallery-slide img{
+    width:100%; height:100%; object-fit:cover;
+    transform:scale(1);
+    transition:transform 7s linear;
+  }
+  .gallery-slide.active img{transform:scale(1.1);}
+  .gallery-scrim{
+    position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(20,10,6,0.65) 0%, rgba(20,10,6,0.05) 38%, transparent 60%);
+    z-index:3; pointer-events:none;
+  }
+  .gallery-caption{
+    position:absolute; left:32px; bottom:28px; z-index:4; color:var(--cream);
+    max-width:520px;
+  }
+  .gallery-caption .g-eyebrow{
+    font-family:'Space Grotesk',sans-serif; font-size:11.5px; font-weight:600; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--gold-light); margin-bottom:8px;
+  }
+  .gallery-caption h3{color:var(--cream); font-size:clamp(20px,2.6vw,28px);}
+  .gallery-controls{
+    position:absolute; right:32px; bottom:28px; z-index:4;
+    display:flex; align-items:center; gap:16px;
+  }
+  .gallery-dots{display:flex; gap:9px;}
+  .gallery-dot{
+    width:9px; height:9px; border-radius:50%; background:rgba(232,209,201,0.35);
+    border:none; cursor:pointer; padding:0; transition:background .25s ease, transform .25s ease;
+  }
+  .gallery-dot.active{background:var(--gold-light); transform:scale(1.25);}
+  .gallery-arrows{display:flex; gap:10px;}
+  .gallery-arrow{
+    width:38px; height:38px; border-radius:50%; border:1.5px solid rgba(232,209,201,0.4);
+    background:rgba(20,10,6,0.3); color:var(--cream); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .gallery-arrow:hover{border-color:var(--gold-light); background:rgba(20,10,6,0.55);}
+  @media (max-width:720px){
+    .gallery-shell{aspect-ratio:4/5;}
+    .gallery-controls{right:20px; bottom:20px;}
+    .gallery-caption{left:20px; bottom:20px; max-width:80%;}
+  }
+  .craft-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:44px;}
+  .craft-item{text-align:left; border-top:2px solid var(--ink); padding-top:22px;}
+  .craft-item h3{font-size:20px; margin-bottom:10px; font-family:'Playfair Display',serif;}
+  .craft-item p{font-size:14.5px; color:#5a3a2c;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{color:var(--cream);}
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px;}
+  .contact h2{color:var(--cream); font-size:clamp(30px,4vw,44px); margin-bottom:20px;}
+  .contact-lede{color:var(--sand); font-size:16.5px; margin-bottom:40px; max-width:440px;}
+  .info-row{display:flex; gap:16px; margin-bottom:26px; align-items:flex-start;}
+  .info-row .label{font-size:11.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-light); width:90px; flex-shrink:0; padding-top:2px;}
+  .info-row .val{font-size:15.5px; color:var(--sand);}
+  .info-row .val small{display:block; color:rgba(232,209,201,0.55); font-size:12.5px; margin-top:3px;}
+
+  form{display:flex; flex-direction:column; gap:18px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  label{font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-light); margin-bottom:8px; display:block;}
+  input, textarea{
+    width:100%; background:rgba(232,209,201,0.06); border:1.5px solid rgba(232,209,201,0.22);
+    border-radius:2px; padding:13px 15px; color:var(--cream); font-family:'Inter',sans-serif; font-size:14.5px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  input::placeholder, textarea::placeholder{color:rgba(232,209,201,0.4);}
+  input:focus, textarea:focus{outline:none; border-color:var(--gold-light); background:rgba(232,209,201,0.1);}
+  textarea{resize:vertical; min-height:110px;}
+  .form-note{font-size:12.5px; color:rgba(232,209,201,0.5); margin-top:-4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:var(--sand); padding:50px 0 30px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:center; padding-bottom:34px; border-bottom:1px solid rgba(232,209,201,0.12); flex-wrap:wrap; gap:24px;}
+  .footer-brand{display:flex; align-items:center; gap:12px;}
+  .footer-brand img{width:36px; height:36px; border-radius:50%;}
+  .footer-brand span{font-family:'Playfair Display',serif; font-weight:700; font-size:17px; color:var(--cream);}
+  .footer-links{display:flex; gap:30px; list-style:none;}
+  .footer-links a{font-size:13.5px; color:rgba(232,209,201,0.75); transition:color .2s;}
+  .footer-links a:hover{color:var(--gold-light);}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:12.5px; color:rgba(232,209,201,0.45); flex-wrap:wrap; gap:10px;}
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .legacy-grid, .contact-grid{grid-template-columns:1fr; gap:50px;}
+    .product-grid{grid-template-columns:1fr;}
+    .product-card{flex-direction:column;}
+    .product-media{flex:none; width:100%; aspect-ratio:16/9;}
+    .craft-grid{grid-template-columns:1fr; gap:32px;}
+    section{padding:80px 0;}
+  }
+  @media (max-width:720px){
+    nav{position:fixed; top:0; right:0; height:100vh; width:78%; max-width:320px;
+      background:var(--cream); flex-direction:column; padding:110px 36px 40px;
+      transform:translateX(100%); transition:transform .35s ease; box-shadow:-10px 0 30px rgba(0,0,0,0.15);}
+    nav.open{transform:translateX(0);}
+    nav ul{flex-direction:column; gap:26px;}
+    nav a{color:var(--ink); font-size:16px;}
+    .nav-toggle{display:block;}
+    .form-row{grid-template-columns:1fr;}
+    .hero-cta{flex-direction:column; align-items:flex-start;}
+  }
+
+  /* ---------- INTRO GLOBE LOADER ---------- */
+  body.lock-scroll{overflow:hidden; height:100vh;}
+  #intro-loader{
+    display:none;
+    position:fixed; inset:0; z-index:1000;
+    background:
+      radial-gradient(ellipse at 50% 42%, #6b2b1c 0%, #4a1c12 46%, #2a120b 100%);
+    color:var(--cream);
+    flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden;
+    transition:opacity .9s ease;
+  }
+  #intro-loader.active{display:flex;}
+  #intro-loader.intro-out{opacity:0; pointer-events:none;}
+  #intro-loader .grid-overlay{
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(230,200,150,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230,200,150,0.05) 1px, transparent 1px);
+    background-size:38px 38px;
+  }
+  #intro-canvas-wrap{
+    position:relative; width:min(72vw, 72vh, 560px); aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #intro-canvas-wrap canvas{width:100% !important; height:100% !important; display:block;}
+  #intro-glow{
+    position:absolute; inset:-12%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle at 46% 42%, rgba(200,147,71,0.30), transparent 62%);
+    filter:blur(4px);
+  }
+  #intro-mark{
+    position:absolute; z-index:3; text-align:center; pointer-events:none;
+    transform:translate(-50%,-130%);
+    opacity:0; transition:opacity .5s ease, transform .5s ease;
+    white-space:nowrap;
+  }
+  #intro-mark.show{opacity:1; transform:translate(-50%,-160%);}
+  #intro-mark .dot{
+    width:11px; height:11px; margin:0 auto 8px; border-radius:50%;
+    background:var(--gold-light); box-shadow:0 0 0 0 rgba(200,147,71,0.7);
+    animation:pulseDot 1.6s ease-out infinite;
+  }
+  @keyframes pulseDot{
+    0%{box-shadow:0 0 0 0 rgba(200,147,71,0.55);}
+    70%{box-shadow:0 0 0 16px rgba(200,147,71,0);}
+    100%{box-shadow:0 0 0 0 rgba(200,147,71,0);}
+  }
+  #intro-mark .label{
+    font-family:'Playfair Display',serif; font-weight:700; font-size:15px;
+    color:var(--cream); background:rgba(42,18,11,0.65); padding:6px 14px;
+    border:1px solid rgba(200,147,71,0.5); border-radius:2px; letter-spacing:0.02em;
+  }
+  .intro-text{position:relative; z-index:2; text-align:center; margin-top:34px;}
+  .intro-eyebrow{
+    font-size:11.5px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold-light); margin-bottom:10px;
+  }
+  .intro-title{font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(24px,3.4vw,32px);}
+  .intro-progress{
+    width:220px; height:2px; background:rgba(232,209,201,0.16); margin:26px auto 0;
+    position:relative; overflow:hidden; border-radius:2px;
+  }
+  .intro-progress-bar{
+    position:absolute; left:0; top:0; bottom:0; width:0%;
+    background:linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition:width .12s linear;
+  }
+  .intro-pct{
+    margin-top:12px; font-size:12px; letter-spacing:0.1em; color:rgba(232,209,201,0.6);
+    font-variant-numeric:tabular-nums;
+  }
+  #intro-skip{
+    position:absolute; bottom:28px; right:32px; z-index:5;
+    background:none; border:1px solid rgba(232,209,201,0.3); color:rgba(232,209,201,0.75);
+    font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+    padding:10px 18px; border-radius:2px; cursor:pointer;
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  #intro-skip:hover{border-color:var(--gold-light); color:var(--cream); background:rgba(232,209,201,0.06);}
+  @media (max-width:600px){
+    #intro-canvas-wrap{width:78vw;}
+    .intro-title{font-size:22px;}
+    #intro-skip{bottom:20px; right:20px; padding:9px 14px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="intro-loader" aria-hidden="true">
+  <div class="grid-overlay"></div>
+  <div id="intro-canvas-wrap">
+    <div id="intro-glow"></div>
+    <div id="intro-mark">
+      <div class="dot"></div>
+      <div class="label">Nilambur, Kerala</div>
+    </div>
+  </div>
+  <div class="intro-text">
+    <div class="intro-eyebrow">Best Bricks and Tiles</div>
+    <div class="intro-title">Fifty years of clay, one home at a time</div>
+    <div class="intro-progress"><div class="intro-progress-bar" id="introProgressBar"></div></div>
+    <div class="intro-pct" id="introPct">0%</div>
+  </div>
+  <button id="intro-skip" type="button">Skip</button>
+</div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#home" class="brand">
+      <img src="assets/logo.png" alt="Best Bricks and Tiles logo">
+      <span class="brand-name">Best Bricks and Tiles</span>
+    </a>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#legacy">Legacy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero blueprint" id="home">
+  <div class="wrap">
+    <img src="assets/logo.png" alt="" class="hero-badge">
+    <h1>Two Products.<em>One Craft.</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Since 1976, Best Bricks and Tiles has fired clay into roofs across North Kerala — from a factory the British first built in Nilambur.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn btn-primary">View Our Tiles</a>
+      <a href="#legacy" class="btn btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-cue wrap" style="position:absolute; left:0; right:0;">
+    <span>Scroll to explore</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-shell" id="gallerySlideshow">
+    <div class="gallery-slide active">
+      <img src="assets/gallery/placeholder-1.jpg" alt="Factory exterior — placeholder">
+    </div>
+    <div class="gallery-slide">
+      <img src="assets/gallery/placeholder-2.jpg" alt="The kiln yard — placeholder">
+    </div>
+    <div class="gallery-slide">
+      <img src="assets/gallery/placeholder-3.jpg" alt="Hand-finishing tiles — placeholder">
+    </div>
+    <div class="gallery-slide">
+      <img src="assets/gallery/placeholder-4.jpg" alt="Tiles ready to fire — placeholder">
+    </div>
+    <div class="gallery-scrim"></div>
+    <div class="gallery-caption">
+      <div class="g-eyebrow">A Look Inside</div>
+      <h3 id="galleryCaptionText">Factory Exterior</h3>
+    </div>
+    <div class="gallery-controls">
+      <div class="gallery-arrows">
+        <button class="gallery-arrow" id="galleryPrev" aria-label="Previous image">‹</button>
+        <button class="gallery-arrow" id="galleryNext" aria-label="Next image">›</button>
+      </div>
+      <div class="gallery-dots" id="galleryDots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="legacy" id="legacy">
+  <div class="wrap">
+    <div class="legacy-grid">
+      <div class="legacy-text reveal">
+        <div class="eyebrow">Our Legacy</div>
+        <h2 style="margin-bottom:26px;">Fired in the same kilns since the colonial era</h2>
+        <p>Our factory in <strong>Nilambur, Kerala</strong>, was first built in the 19th century by the British — one of the original clay works that brought tiled roofing to this part of the state.</p>
+        <p>In <strong>1976</strong>, the <strong>Rasheed Babu family</strong> took on the works and founded Best Bricks and Tiles. Three generations later, the family still runs the same kilns, by hand, the same way they always have.</p>
+        <p>For decades, ours was the roof over North Kerala. Walk through the older neighbourhoods around Nilambur today and you'll still see it — homes shaped by the tiles that came out of this factory, long before concrete arrived.</p>
+      </div>
+      <div class="reveal">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="t-year">19th Century</div>
+            <div class="t-desc">Factory established in Nilambur by the British — among the region's first clay tile works.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="t-year">1976</div>
+            <div class="t-desc">The Rasheed Babu family takes over the factory and founds Best Bricks and Tiles.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="t-year">Today</div>
+            <div class="t-desc">Still family-run, still hand-finished — roofing homes across North Kerala for a third generation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="groove-divider"><span></span><span></span><span></span></div>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Products</div>
+      <h2>Two forms. One purpose — a roof that lasts.</h2>
+      <p class="lede">Every tile is kiln-fired clay, finished to hold its shape and its ground against the North Kerala monsoon.</p>
+    </div>
+    <div class="product-grid">
+      <div class="product-card reveal">
+        <div class="product-media">
+          <img src="assets/double-groove-tile.jpg" alt="Double Groove Roofing Tile by Best Bricks and Tiles">
+        </div>
+        <div class="product-body">
+          <div class="p-eyebrow">Field Tile</div>
+          <h3>Double Groove Roofing Tile</h3>
+          <p>The tile that locks into place. Twin interlocking grooves seat each tile firmly against its neighbour, channelling monsoon rain straight off the roof instead of pooling or seeping through.</p>
+          <ul class="p-features">
+            <li>Interlocking double-groove edge</li>
+            <li>Kiln-fired for strength</li>
+            <li>Built for heavy monsoon rainfall</li>
+          </ul>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-media">
+          <img src="assets/ridge-tile.jpg" alt="Ridge Tile by Best Bricks and Tiles">
+        </div>
+        <div class="product-body">
+          <div class="p-eyebrow">Crown Tile</div>
+          <h3>Ridge Tile</h3>
+          <p>Best at the crown. Our ridge tile caps the peak where two roof faces meet, sealing the highest and most exposed point of the roof against wind-driven rain.</p>
+          <ul class="p-features">
+            <li>Contoured to seal the roof's peak</li>
+            <li>Weathers wind-driven rain</li>
+            <li>Finishes every Best Bricks roof</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="craft">
+  <div class="wrap">
+    <div class="craft-grid">
+      <div class="craft-item reveal">
+        <h3>Hand-finished</h3>
+        <p>Every tile is shaped and checked by hand before it's fired — the same process the factory has used since the 1800s.</p>
+      </div>
+      <div class="craft-item reveal">
+        <h3>Kiln-fired clay</h3>
+        <p>Local clay, fired for strength and colour that doesn't fade the way painted or coated tiles do.</p>
+      </div>
+      <div class="craft-item reveal">
+        <h3>Made for monsoon</h3>
+        <p>Designed around North Kerala's rainfall — grooved to shed water, contoured to seal at the seams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact blueprint" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Get In Touch</div>
+        <h2>Roofing North Kerala since 1976.</h2>
+        <p class="contact-lede">Have a project, an order, or a question about our tiles? Send us a note and we'll get back to you.</p>
+
+        <div class="info-row">
+          <div class="label">Visit</div>
+          <div class="val">Best Bricks and Tiles<br>Nilambur, Kerala, India
+            <small>Add full factory address here</small>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="label">Call</div>
+          <div class="val">+91 XXXXX XXXXX
+            <small>Add phone number here</small>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="label">Email</div>
+          <div class="val">info@bestbrickstiles.com
+            <small>Add real email here</small>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form id="contactForm">
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="Your phone number">
+            </div>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your project or enquiry"></textarea>
+          </div>
+          <p class="form-note">This form isn't connected yet — hook it up to your email or number of choice.</p>
+          <a href="#" class="btn btn-primary" style="align-self:flex-start; margin-top:6px;" onclick="return false;">Send Message</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Best Bricks and Tiles logo">
+        <span>Best Bricks and Tiles</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#legacy">Legacy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Best Bricks and Tiles, Nilambur, Kerala. Family-run since 1976.</span>
+      <span>Clay tiles. Kiln-fired. Built for the monsoon.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---- Gallery slideshow: crossfade + slow Ken Burns zoom ----
+  (function(){
+    const shell = document.getElementById('gallerySlideshow');
+    if (!shell) return;
+    const slides = Array.from(shell.querySelectorAll('.gallery-slide'));
+    const captions = ['Factory Exterior', 'The Kiln Yard', 'Hand-Finishing', 'Tiles Ready to Fire'];
+    const captionEl = document.getElementById('galleryCaptionText');
+    const dotsWrap = document.getElementById('galleryDots');
+    const prevBtn = document.getElementById('galleryPrev');
+    const nextBtn = document.getElementById('galleryNext');
+    let current = 0;
+    let timer = null;
+    const DURATION = 4500;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Show image ' + (i+1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function goTo(i){
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+      captionEl.textContent = captions[current] || '';
+      restart();
+    }
+    function next(){ goTo(current + 1); }
+    function prev(){ goTo(current - 1); }
+    function restart(){
+      if (timer) clearInterval(timer);
+      timer = setInterval(next, DURATION);
+    }
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+    shell.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+    shell.addEventListener('mouseleave', restart);
+
+    restart();
+  })();
+</script>
+
+<script>
+(function(){
+  const introEl = document.getElementById('intro-loader');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function supportsWebGL(){
+    try{
+      const c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    }catch(e){ return false; }
+  }
+
+  if (reduceMotion || !supportsWebGL()) { return; } // site loads straight in, no intro
+
+  document.body.classList.add('lock-scroll');
+  introEl.classList.add('active');
+
+  const progressBar = document.getElementById('introProgressBar');
+  const progressPct = document.getElementById('introPct');
+  const introMark = document.getElementById('intro-mark');
+  const skipBtn = document.getElementById('intro-skip');
+
+  let hidden = false;
+  function hideIntro(){
+    if (hidden) return;
+    hidden = true;
+    introEl.classList.add('intro-out');
+    document.body.classList.remove('lock-scroll');
+    setTimeout(() => { introEl.style.display = 'none'; }, 950);
+  }
+  skipBtn.addEventListener('click', hideIntro);
+  // Safety net: never let the intro trap someone if something goes wrong.
+  const safetyTimer = setTimeout(hideIntro, 9000);
+
+  const script = document.createElement('script');
+  script.src = 'https://unpkg.com/three@0.128.0/build/three.min.js';
+  script.onload = initGlobe;
+  script.onerror = hideIntro;
+  document.head.appendChild(script);
+
+  function initGlobe(){
+    try{
+      const wrap = document.getElementById('intro-canvas-wrap');
+      const W = wrap.clientWidth, H = wrap.clientHeight;
+      const baseWrapSize = W; // square wrap — width and height match
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, W/H, 0.1, 100);
+      camera.position.set(0, 0, 7.1);
+
+      const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(W, H);
+      wrap.appendChild(renderer.domElement);
+
+      // Lighting — warm, clay-kiln palette
+      scene.add(new THREE.AmbientLight(0x3a2015, 1.6));
+      const key = new THREE.DirectionalLight(0xffd9a0, 1.7);
+      key.position.set(3, 2, 4);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xc1502e, 0.6);
+      rim.position.set(-4, -1, -2);
+      scene.add(rim);
+
+      const RADIUS = 1.7;
+      const globe = new THREE.Group();
+      scene.add(globe);
+
+      // Neutral placeholder material while the texture recolors
+      const sphereGeo = new THREE.SphereGeometry(RADIUS, 64, 64);
+      const placeholderMat = new THREE.MeshStandardMaterial({ color:0x8a4128, roughness:0.95, metalness:0.02 });
+      const sphere = new THREE.Mesh(sphereGeo, placeholderMat);
+      globe.add(sphere);
+
+      // Load land/ocean mask and recolor it into clay tones on a canvas
+      const maskImg = new Image();
+      maskImg.crossOrigin = 'anonymous';
+      maskImg.onload = () => {
+        const cw = 2048, ch = 1024;
+        const c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(maskImg, 0, 0, cw, ch);
+        const imgData = ctx.getImageData(0, 0, cw, ch);
+        const d = imgData.data;
+
+        // land = burnt brick brown, ocean = a deeper, more neutral umber brown
+        const land = [166, 79, 48];
+        const ocean = [30, 15, 11];
+
+        for (let i = 0; i < d.length; i += 4){
+          const lum = (0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2]) / 255; // 0=land 1=ocean
+          d[i]   = land[0] + (ocean[0]-land[0]) * lum;
+          d[i+1] = land[1] + (ocean[1]-land[1]) * lum;
+          d[i+2] = land[2] + (ocean[2]-land[2]) * lum;
+        }
+        ctx.putImageData(imgData, 0, 0);
+
+        const texture = new THREE.CanvasTexture(c);
+        texture.needsUpdate = true;
+
+        const bumpTex = new THREE.Texture(maskImg);
+        bumpTex.needsUpdate = true;
+
+        sphere.material = new THREE.MeshStandardMaterial({
+          map: texture,
+          bumpMap: bumpTex,
+          bumpScale: 0.035,
+          roughness: 0.92,
+          metalness: 0.04
+        });
+      };
+      maskImg.onerror = () => { /* keep placeholder clay color */ };
+      maskImg.src = 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_specular_2048.jpg';
+
+      // Faint latitude/longitude grid, like a thrown-clay guide
+      const wireGeo = new THREE.SphereGeometry(RADIUS * 1.004, 24, 16);
+      const wireMat = new THREE.MeshBasicMaterial({ color:0x3a1c12, wireframe:true, transparent:true, opacity:0.10 });
+      globe.add(new THREE.Mesh(wireGeo, wireMat));
+
+      function resize(){
+        const w = wrap.clientWidth, h = wrap.clientHeight;
+        camera.aspect = w/h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', resize);
+
+      // ---- Nilambur, Kerala ----
+      const LAT = 11.27272, LON = 76.22572; // 11°16'21.8"N 76°13'32.6"E — Nilambur, Kerala
+      function latLonToVector3(lat, lon, r){
+        const phi = (90 - lat) * (Math.PI/180);
+        const theta = (lon + 180) * (Math.PI/180);
+        return new THREE.Vector3(
+          -r * Math.sin(phi) * Math.cos(theta),
+           r * Math.cos(phi),
+           r * Math.sin(phi) * Math.sin(theta)
+        );
+      }
+      const localTarget = latLonToVector3(LAT, LON, RADIUS);
+      const targetQuat = new THREE.Quaternion().setFromUnitVectors(
+        localTarget.clone().normalize(), new THREE.Vector3(0, 0, 1)
+      );
+
+      const markerLocal = latLonToVector3(LAT, LON, RADIUS * 1.01);
+
+      // A tilted axis (like Earth's own axial tilt) plus a slower secondary
+      // wobble axis, so the spin tumbles at an angle rather than turning
+      // flat on a single horizontal axis.
+      const SPIN_AXIS = new THREE.Vector3(0.24, 1, 0.14).normalize();
+      const WOBBLE_AXIS = new THREE.Vector3(1, 0.12, 0.32).normalize();
+
+      // ---- Timeline (slower, more organic spin phase) ----
+      const T_SPIN_END = 2900;
+      const T_ORIENT_END = 5100;
+      const T_MARK_END = 5550;
+      const T_HOLD_END = 6350;
+      const T_FADE_END = 7200;
+
+      let fromQuat = null;
+      const startTime = performance.now();
+      let lastFrameTime = startTime;
+      let markShown = false;
+
+      function ease(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+
+      function projectToScreen(vec3World){
+        const v = vec3World.clone().project(camera);
+        return {
+          x: (v.x * 0.5 + 0.5) * wrap.clientWidth,
+          y: (-(v.y * 0.5) + 0.5) * wrap.clientHeight
+        };
+      }
+
+      const CAM_FAR = 7.1;
+      const CAM_NEAR = 5.3; // dolly-in distance once we've arrived at Nilambur
+
+      function animate(now){
+        const t = now - startTime;
+        const dt = Math.min(now - lastFrameTime, 48); // clamp for tab-switch jumps
+        lastFrameTime = now;
+
+        if (t <= T_SPIN_END){
+          // organic, unevenly-paced tumble — not a constant rate, not a single axis
+          const speedMod = 0.85 + 0.45*Math.sin(t*0.0011) + 0.2*Math.sin(t*0.0027 + 1.3);
+          const baseRadPerSec = 0.5; // slow, unhurried turn
+          const angle = baseRadPerSec * Math.max(0.15, speedMod) * (dt/1000);
+          globe.rotateOnAxis(SPIN_AXIS, angle);
+          globe.rotateOnAxis(WOBBLE_AXIS, angle * 0.22 * Math.sin(t*0.0006));
+          const pct = (t/T_SPIN_END) * 38;
+          setProgress(pct);
+        } else if (t <= T_ORIENT_END){
+          if (!fromQuat) fromQuat = globe.quaternion.clone();
+          const localT = ease(Math.min(1, (t-T_SPIN_END)/(T_ORIENT_END-T_SPIN_END)));
+          globe.quaternion.copy(fromQuat).slerp(targetQuat, localT);
+          setProgress(38 + localT*47);
+        } else if (t <= T_MARK_END){
+          globe.quaternion.copy(targetQuat);
+          if (!markShown){
+            markShown = true;
+            introMark.classList.add('show');
+          }
+          setProgress(85 + ((t-T_ORIENT_END)/(T_MARK_END-T_ORIENT_END))*15);
+        } else {
+          globe.quaternion.copy(targetQuat);
+          setProgress(100);
+        }
+
+        // dolly the camera in toward the marked point once we've arrived, and
+        // grow the wrap itself so the globe swells to cover roughly half the
+        // screen — not just half of its own small box
+        if (t > T_MARK_END){
+          const dollyT = ease(Math.min(1, (t-T_MARK_END)/(T_HOLD_END-T_MARK_END)));
+          camera.position.z = CAM_FAR + (CAM_NEAR-CAM_FAR)*dollyT;
+
+          const viewportTarget = Math.min(window.innerWidth, window.innerHeight) * 0.48;
+          const targetSize = Math.max(baseWrapSize, viewportTarget);
+          const curSize = baseWrapSize + (targetSize - baseWrapSize) * dollyT;
+          wrap.style.width = curSize + 'px';
+          wrap.style.height = curSize + 'px';
+          resize();
+        }
+
+        // position the HTML pin label over the marker's projected screen position
+        if (t > T_ORIENT_END - 250){
+          const worldPos = markerLocal.clone().applyQuaternion(globe.quaternion);
+          const s = projectToScreen(worldPos);
+          introMark.style.left = s.x + 'px';
+          introMark.style.top = s.y + 'px';
+        }
+
+        renderer.render(scene, camera);
+
+        if (t <= T_HOLD_END){
+          requestAnimationFrame(animate);
+        } else if (t <= T_FADE_END){
+          requestAnimationFrame(animate);
+          if (t > T_HOLD_END && t < T_HOLD_END + 60){ hideIntro(); }
+        }
+      }
+
+      function setProgress(pct){
+        const clamped = Math.max(0, Math.min(100, pct));
+        progressBar.style.width = clamped + '%';
+        progressPct.textContent = Math.round(clamped) + '%';
+      }
+
+      requestAnimationFrame(animate);
+      clearTimeout(safetyTimer);
+      setTimeout(hideIntro, T_FADE_END + 400); // final safety net once sequence is done
+
+    } catch(err){
+      hideIntro();
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
